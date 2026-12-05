@@ -4,87 +4,87 @@ using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 public static class BuildXmlFromHttpResponseExtensions
-    {
+{
     public static XDocument BuildXmlFromHttpResponse(this HttpResponseMessage response)
-        {
+    {
         return BuildXmlInternal(response);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this String responseBody)
-        {
+    {
         return BuildXmlInternal(responseBody);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this Stream responseStream)
-        {
+    {
         return BuildXmlInternal(responseStream);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this HttpContent httpContent)
-        {
+    {
         return BuildXmlInternal(httpContent);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this XmlDocument xmlDoc)
-        {
+    {
         return BuildXmlInternal(xmlDoc);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this XDocument xDoc)
-        {
+    {
         return BuildXmlInternal(xDoc);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this StringBuilder stringBuilder)
-        {
+    {
         return BuildXmlInternal(stringBuilder);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this Byte[] byteArray)
-        {
+    {
         return BuildXmlInternal(byteArray);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this Char[] charArray)
-        {
+    {
         return BuildXmlInternal(charArray);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this MemoryStream memoryStream)
-        {
+    {
         return BuildXmlInternal(memoryStream);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this TextReader textReader)
-        {
+    {
         return BuildXmlInternal(textReader);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this XmlReader xmlReader)
-        {
+    {
         return BuildXmlInternal(xmlReader);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this FileInfo file)
-        {
+    {
         return BuildXmlInternal(file);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this Uri uri)
-        {
+    {
         return BuildXmlInternal(uri);
     }
 
     public static XDocument BuildXmlFromHttpResponse(this Object obj)
-        {
+    {
         return BuildXmlInternal(obj);
     }
 
     private static XDocument BuildXmlInternal(Object input)
-        {
+    {
         try
-            {
-                if (input == null)
+        {
+            if (input == null)
                 throw new ArgumentNullException(nameof(input), "Input cannot be null.");
 
             if (input is HttpResponseMessage httpResponse)
@@ -97,11 +97,11 @@ public static class BuildXmlFromHttpResponseExtensions
                 return XDocument.Parse(str);
 
             if (input is Stream stream)
-                {
+            {
                 var originalPosition = 0L;
 
                 if (stream.CanSeek)
-                    {
+                {
                     originalPosition = stream.Position;
                     stream.Position = 0;
                 }
@@ -130,7 +130,7 @@ public static class BuildXmlFromHttpResponseExtensions
                 return XDocument.Parse(new String(chars));
 
             if (input is MemoryStream memStream)
-                {
+            {
                 var originalPosition = memStream.Position;
                 memStream.Position = 0;
 
@@ -146,15 +146,15 @@ public static class BuildXmlFromHttpResponseExtensions
                 return XDocument.Load(xmlReader);
 
             if (input is FileInfo file)
-                {
-                    if (!file.Exists)
+            {
+                if (!file.Exists)
                     throw new FileNotFoundException($"File not found: {file.FullName}");
 
                 return XDocument.Load(file.FullName);
             }
 
             if (input is Uri uri)
-                {
+            {
                 using var client = new HttpClient();
                 return XDocument.Parse(client.GetStringAsync(uri).GetAwaiter().GetResult());
             }
@@ -162,39 +162,39 @@ public static class BuildXmlFromHttpResponseExtensions
             throw new NotSupportedException($"The input type '{input.GetType()}' is not supported for XML conversion.");
         }
         catch (ArgumentNullException ex) when (ex.ParamName is not null && ex.ParamName.Equals("input"))
-            {
+        {
             throw new InvalidOperationException("The provided input argument is null, which is not allowed. See inner exception for details.", ex);
         }
         catch (FileNotFoundException ex) when (ex.FileName is not null && ex.FileName.Length > 0)
-            {
+        {
             throw new InvalidOperationException($"The specified file was not found: {ex.FileName}. See inner exception for details.", ex);
         }
         catch (HttpRequestException ex) when (ex.Source is not null && ex.Source.Equals("System.Net.Http"))
-            {
+        {
             throw new InvalidOperationException("HTTP request failed while trying to retrieve content. See inner exception for details.", ex);
         }
         catch (NotSupportedException ex) when (ex.Source is not null && ex.Source.Equals("System"))
-            {
+        {
             throw new InvalidOperationException("The provided input type is not supported for XML conversion. See inner exception for details.", ex);
         }
         catch (XmlException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml"))
-            {
+        {
             throw new InvalidOperationException("Failed to parse XML from the input provided. See inner exception for details.", ex);
         }
         catch (IOException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
-            {
+        {
             throw new InvalidOperationException("An I/O error occurred while reading the input stream or file. See inner exception for details.", ex);
         }
         catch (InvalidOperationException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml.Linq"))
-            {
+        {
             throw new InvalidOperationException("An invalid operation occurred during XML processing. See inner exception for details.", ex);
         }
         catch (UnauthorizedAccessException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
-            {
+        {
             throw new InvalidOperationException("Access to the file or resource is denied. See inner exception for details.", ex);
         }
         catch (Exception ex)
-            {
+        {
             throw new InvalidOperationException("An unexpected error occurred while building XML. See inner exception for details.", ex);
         }
     }

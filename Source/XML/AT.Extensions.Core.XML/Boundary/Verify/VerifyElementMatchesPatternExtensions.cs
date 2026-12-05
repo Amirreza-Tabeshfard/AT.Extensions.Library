@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
@@ -7,116 +8,116 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Verify;
 
 public static class VerifyElementMatchesPatternExtensions
-    {
+{
     public static bool VerifyElementMatchesPattern(this XDocument source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XElement source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XNode source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XContainer source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XmlDocument source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XmlElement source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this XmlNode source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this string source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this StringBuilder source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this char[] source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this byte[] source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this Stream source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this MemoryStream source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this TextReader source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this FileInfo source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this Uri source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this HttpResponseMessage source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this HttpContent source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this DirectoryInfo source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this JsonDocument source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     public static bool VerifyElementMatchesPattern(this object source, string pattern)
-        {
+    {
         return VerifyElementMatchesPatternPrivate(source, pattern);
     }
 
     private static bool VerifyElementMatchesPatternPrivate(object? __xmlSource, string pattern)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource as XContainer;
             if (source is null) source = XmlExtensionRuntime.ToDocument(__xmlSource);
@@ -126,51 +127,51 @@ public static class VerifyElementMatchesPatternExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for VerifyElementMatchesPattern was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to VerifyElementMatchesPattern is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for VerifyElementMatchesPattern.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for VerifyElementMatchesPattern.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during VerifyElementMatchesPattern.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before VerifyElementMatchesPattern completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by VerifyElementMatchesPattern.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation VerifyElementMatchesPattern could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("VerifyElementMatchesPattern could not complete the requested XML operation.", exception);
         }
     }

@@ -7,121 +7,121 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Load;
 
 public static class LoadFromConsoleInputExtensions
-    {
+{
     public static XDocument LoadFromConsoleInput(this object source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XDocument source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XElement source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XNode source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XContainer source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XmlDocument source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XmlElement source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this XmlNode source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this string source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this StringBuilder source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this char[] source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this byte[] source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this Stream source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this MemoryStream source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this TextReader source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this FileInfo source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this DirectoryInfo source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this Uri source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this HttpResponseMessage source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this HttpContent source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this JsonDocument source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     public static XDocument LoadFromConsoleInput(this IEnumerable<XElement> source)
-        {
+    {
         return LoadFromConsoleInputPrivate(source);
     }
 
     private static XDocument LoadFromConsoleInputPrivate(object? __xmlSource)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource;
             ArgumentNullException.ThrowIfNull(source);
@@ -129,51 +129,51 @@ public static class LoadFromConsoleInputExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for LoadFromConsoleInput was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to LoadFromConsoleInput is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for LoadFromConsoleInput.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for LoadFromConsoleInput.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during LoadFromConsoleInput.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before LoadFromConsoleInput completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by LoadFromConsoleInput.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation LoadFromConsoleInput could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("LoadFromConsoleInput could not complete the requested XML operation.", exception);
         }
     }

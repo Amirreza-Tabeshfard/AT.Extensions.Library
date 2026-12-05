@@ -207,7 +207,7 @@ public static class BuildXmlFromBsonExtenstions
     {
         switch (element.ValueKind)
         {
-            case System.Text.Json.JsonValueKind.Object:
+            case JsonValueKind.Object:
                 foreach (var prop in element.EnumerateObject())
                 {
                     var child = new XElement(prop.Name);
@@ -216,7 +216,7 @@ public static class BuildXmlFromBsonExtenstions
                 }
                 break;
 
-            case System.Text.Json.JsonValueKind.Array:
+            case JsonValueKind.Array:
                 foreach (var item in element.EnumerateArray())
                 {
                     var child = new XElement("Item");

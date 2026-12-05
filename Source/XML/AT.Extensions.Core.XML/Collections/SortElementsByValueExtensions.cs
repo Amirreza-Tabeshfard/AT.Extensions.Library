@@ -7,116 +7,116 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Collections;
 
 public static class SortElementsByValueExtensions
-    {
+{
     public static IEnumerable<XElement> SortElementsByValue(this XDocument source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XElement source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XNode source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XContainer source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XmlDocument source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XmlElement source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this XmlNode source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this string source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this StringBuilder source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this char[] source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this byte[] source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this Stream source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this MemoryStream source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this TextReader source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this FileInfo source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this Uri source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this HttpResponseMessage source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this HttpContent source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this DirectoryInfo source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this JsonDocument source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     public static IEnumerable<XElement> SortElementsByValue(this object source, string value)
-        {
+    {
         return SortElementsByValuePrivate(source, value);
     }
 
     private static IEnumerable<XElement> SortElementsByValuePrivate(object? __xmlSource, string value)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource as XContainer;
             if (source is null) source = XmlExtensionRuntime.ToDocument(__xmlSource);
@@ -124,56 +124,56 @@ public static class SortElementsByValueExtensions
             return XmlExtensionRuntime.AllElements(source).OrderBy(__LocalFunction0, StringComparer.OrdinalIgnoreCase);
 
             String __LocalFunction0(XElement e)
-                {
-            return e.Value;
-        }
+            {
+                return e.Value;
+            }
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for SortElementsByValue was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to SortElementsByValue is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for SortElementsByValue.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for SortElementsByValue.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during SortElementsByValue.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before SortElementsByValue completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by SortElementsByValue.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation SortElementsByValue could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("SortElementsByValue could not complete the requested XML operation.", exception);
         }
     }

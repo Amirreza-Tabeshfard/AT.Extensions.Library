@@ -7,120 +7,120 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Parse;
 
 public static class ParseChildrenByConditionExtensions
-    {
+{
     public static IEnumerable<XElement> ParseChildrenByCondition(this XDocument source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XElement source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XNode source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XContainer source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XmlDocument source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XmlElement source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this XmlNode source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this string source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this StringBuilder source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this char[] source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this byte[] source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this Stream source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this MemoryStream source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this TextReader source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this FileInfo source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this Uri source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this HttpResponseMessage source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this HttpContent source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this DirectoryInfo source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this JsonDocument source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     public static IEnumerable<XElement> ParseChildrenByCondition(this object source, Func<XElement, bool> predicate)
-        {
+    {
         return ParseChildrenByConditionPrivate(source, predicate);
     }
 
     private static IEnumerable<XElement> ParseChildrenByConditionPrivate(object? __xmlSource, Func<XElement, bool> predicate)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource as XElement;
             if (source is null)
-                {
+            {
                 var __document = XmlExtensionRuntime.ToDocument(__xmlSource);
                 source = __document.Root;
                 if (source is null) throw new InvalidOperationException("The XML input does not contain a root element.");
@@ -130,51 +130,51 @@ public static class ParseChildrenByConditionExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for ParseChildrenByCondition was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to ParseChildrenByCondition is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for ParseChildrenByCondition.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for ParseChildrenByCondition.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during ParseChildrenByCondition.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before ParseChildrenByCondition completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by ParseChildrenByCondition.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation ParseChildrenByCondition could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("ParseChildrenByCondition could not complete the requested XML operation.", exception);
         }
     }

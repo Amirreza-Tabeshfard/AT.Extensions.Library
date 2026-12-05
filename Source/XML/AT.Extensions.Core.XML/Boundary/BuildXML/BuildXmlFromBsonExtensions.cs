@@ -7,7 +7,6 @@ using MongoDB.Bson.IO;
 using MongoDB.Bson.Serialization;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
-
 public static class BuildXmlFromBsonExtensions
 {
     public static XDocument BuildXmlFromBson(this BsonDocument source)
@@ -209,7 +208,7 @@ public static class BuildXmlFromBsonExtensions
             throw new ArgumentException("Input String is empty or whitespace.");
 
         if (content.TrimStart().StartsWith("{"))
-            return BsonDocument.Parse(content);
+        return BsonDocument.Parse(content);
 
         try
         {
@@ -219,7 +218,7 @@ public static class BuildXmlFromBsonExtensions
         catch
         {
             throw new FormatException(
-        "String input is neither valid JSON nor Base64-encoded BSON.");
+            "String input is neither valid JSON nor Base64-encoded BSON.");
         }
     }
 

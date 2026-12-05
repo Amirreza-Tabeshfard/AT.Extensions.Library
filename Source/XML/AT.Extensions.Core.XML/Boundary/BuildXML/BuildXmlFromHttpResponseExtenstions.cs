@@ -3,9 +3,9 @@ using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromHttpResponseExtenstions
 {
-
     public static XDocument BuildXmlFromHttpResponse(this HttpResponseMessage response)
     {
         return BuildXmlInternal(response);

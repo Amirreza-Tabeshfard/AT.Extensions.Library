@@ -7,116 +7,116 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Merge;
 
 public static class MergeElementsWithSortedNodesExtensions
-    {
+{
     public static XDocument MergeElementsWithSortedNodes(this XDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XElement source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XNode source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XContainer source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XmlDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XmlElement source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this XmlNode source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this string source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this StringBuilder source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this char[] source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this byte[] source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this Stream source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this MemoryStream source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this TextReader source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this FileInfo source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this Uri source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this HttpResponseMessage source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this HttpContent source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this DirectoryInfo source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this JsonDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithSortedNodes(this object source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithSortedNodesPrivate(source, documents);
     }
 
     private static XDocument MergeElementsWithSortedNodesPrivate(object? __xmlSource, params XDocument[] documents)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource as XDocument;
             if (source is null) source = XmlExtensionRuntime.ToDocument(__xmlSource);
@@ -126,51 +126,51 @@ public static class MergeElementsWithSortedNodesExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for MergeElementsWithSortedNodes was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to MergeElementsWithSortedNodes is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for MergeElementsWithSortedNodes.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for MergeElementsWithSortedNodes.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during MergeElementsWithSortedNodes.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before MergeElementsWithSortedNodes completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by MergeElementsWithSortedNodes.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation MergeElementsWithSortedNodes could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("MergeElementsWithSortedNodes could not complete the requested XML operation.", exception);
         }
     }

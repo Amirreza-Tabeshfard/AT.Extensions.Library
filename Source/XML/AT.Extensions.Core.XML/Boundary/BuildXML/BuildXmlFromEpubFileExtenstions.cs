@@ -3,9 +3,9 @@ using System.IO.Compression;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromEpubFileExtenstions
 {
-
     public static XDocument BuildXmlFromEpubFile(this String epubPath)
     {
         return Synchronize(epubPath);

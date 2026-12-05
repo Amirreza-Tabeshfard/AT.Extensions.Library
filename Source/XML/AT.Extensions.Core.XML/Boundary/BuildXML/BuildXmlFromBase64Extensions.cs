@@ -3,7 +3,6 @@ using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
-
 public static class BuildXmlFromBase64Extensions
 {
     public static XmlDocument BuildXmlFromBase64(this String input)

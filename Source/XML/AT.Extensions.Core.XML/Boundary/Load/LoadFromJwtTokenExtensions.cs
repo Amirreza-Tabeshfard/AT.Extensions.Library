@@ -7,121 +7,121 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Load;
 
 public static class LoadFromJwtTokenExtensions
-    {
+{
     public static XDocument LoadFromJwtToken(this object source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XDocument source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XElement source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XNode source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XContainer source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XmlDocument source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XmlElement source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this XmlNode source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this string source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this StringBuilder source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this char[] source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this byte[] source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this Stream source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this MemoryStream source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this TextReader source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this FileInfo source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this DirectoryInfo source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this Uri source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this HttpResponseMessage source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this HttpContent source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this JsonDocument source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     public static XDocument LoadFromJwtToken(this IEnumerable<XElement> source)
-        {
+    {
         return LoadFromJwtTokenPrivate(source);
     }
 
     private static XDocument LoadFromJwtTokenPrivate(object? __xmlSource)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource;
             ArgumentNullException.ThrowIfNull(source);
@@ -129,51 +129,51 @@ public static class LoadFromJwtTokenExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for LoadFromJwtToken was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to LoadFromJwtToken is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for LoadFromJwtToken.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for LoadFromJwtToken.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during LoadFromJwtToken.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before LoadFromJwtToken completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by LoadFromJwtToken.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation LoadFromJwtToken could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("LoadFromJwtToken could not complete the requested XML operation.", exception);
         }
     }

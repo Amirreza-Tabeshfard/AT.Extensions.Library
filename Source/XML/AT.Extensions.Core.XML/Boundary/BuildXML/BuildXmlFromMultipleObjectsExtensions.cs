@@ -7,87 +7,87 @@ using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 public static class BuildXmlFromMultipleObjectsExtensions
-    {
+{
     public static XDocument BuildXmlFromMultipleObjects(this Object[] input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this List<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this IList<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this IEnumerable<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this Dictionary<String, Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this DataTable input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this DataSet input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this XmlDocument input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this XDocument input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this XElement input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this NameValueCollection input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this ArrayList input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this Queue<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this Stack<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     public static XDocument BuildXmlFromMultipleObjects(this HashSet<Object> input)
-        {
+    {
         return ConvertInternal(input);
     }
 
     private static XDocument ConvertInternal(Object input)
-        {
+    {
         try
-            {
-                if (input == null)
+        {
+            if (input == null)
                 throw new ArgumentNullException(nameof(input), "Input reference cannot be null.");
 
             var root = new XElement("Root");
@@ -96,7 +96,7 @@ public static class BuildXmlFromMultipleObjectsExtensions
                 return new XDocument(doc);
 
             if (input is XElement element)
-                {
+            {
                 root.Add(new XElement(element));
                 return new XDocument(root);
             }
@@ -105,10 +105,10 @@ public static class BuildXmlFromMultipleObjectsExtensions
                 return XDocument.Parse(xml.OuterXml);
 
             if (input is DataSet dataSet)
-                {
+            {
                 foreach (var tableObject in dataSet.Tables)
-                    {
-                        if (tableObject is not DataTable table)
+                {
+                    if (tableObject is not DataTable table)
                         continue;
                     AppendDataTable(root, table);
                 }
@@ -117,24 +117,24 @@ public static class BuildXmlFromMultipleObjectsExtensions
             }
 
             if (input is DataTable dataTable)
-                {
+            {
                 AppendDataTable(root, dataTable);
                 return new XDocument(root);
             }
 
             if (input is NameValueCollection nameValueCollection)
-                {
-                    foreach (var key in nameValueCollection.AllKeys)
+            {
+                foreach (var key in nameValueCollection.AllKeys)
                     root.Add(new XElement(key ?? "Key", nameValueCollection[key] ?? String.Empty));
 
                 return new XDocument(root);
             }
 
             if (input is IDictionary dict)
-                {
+            {
                 foreach (var entryObject in dict)
-                    {
-                        if (entryObject is not DictionaryEntry entry)
+                {
+                    if (entryObject is not DictionaryEntry entry)
                         continue;
                     root.Add(new XElement(entry.Key?.ToString() ?? "Key", entry.Value?.ToString() ?? String.Empty));
                 }
@@ -143,18 +143,18 @@ public static class BuildXmlFromMultipleObjectsExtensions
             }
 
             if (input is IEnumerable enumerable)
-                {
+            {
                 foreach (var item in enumerable)
-                    {
-                        if (item == null)
+                {
+                    if (item == null)
                         continue;
 
                     var itemElement = new XElement(item.GetType().Name);
                     var props = item.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
                     foreach (var prop in props)
-                        {
-                            if (!prop.CanRead)
+                    {
+                        if (!prop.CanRead)
                             continue;
 
                         var value = prop.GetValue(item);
@@ -171,8 +171,8 @@ public static class BuildXmlFromMultipleObjectsExtensions
             var properties = input.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
             foreach (var p in properties)
-                {
-                    if (!p.CanRead)
+            {
+                if (!p.CanRead)
                     continue;
 
                 var v = p.GetValue(input);
@@ -183,80 +183,80 @@ public static class BuildXmlFromMultipleObjectsExtensions
             return new XDocument(root);
         }
         catch (AmbiguousMatchException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("Multiple matching members were found during reflection. Ensure object properties are uniquely defined.", ex);
         }
         catch (ArgumentException ex) when (ex.ParamName is not null && ex.Source is not null && ex.ParamName.Equals("input", StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("Invalid argument detected. The provided input reference is not compatible with the XML conversion pipeline.", ex);
         }
         catch (ArgumentNullException ex) when (ex.ParamName is not null && ex.Source is not null && ex.ParamName.Equals("input", StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The input parameter is null. A non-null reference type is required to build XML.", ex);
         }
         catch (DataException ex) when (ex.Source is not null && ex.Source.Equals("System.Data"))
-            {
+        {
             throw new InvalidOperationException("A data-layer failure occurred while processing DataTable or DataSet. Verify table schema and row values.", ex);
         }
         catch (FormatException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml"))
-            {
+        {
             throw new InvalidOperationException("Invalid XML format detected while parsing XmlDocument content.", ex);
         }
         catch (InvalidCastException ex) when (ex.Source is not null && ex.Source.Equals("System.Private.CoreLib"))
-            {
+        {
             throw new InvalidOperationException("Type casting failed. One or more objects cannot be converted to the expected reference types.", ex);
         }
         catch (InvalidOperationException ex) when (ex.Source is not null && ex.Source.Equals("System.Linq"))
-            {
+        {
             throw new InvalidOperationException("Invalid operation occurred during XML materialization. Enumeration state may be corrupted.", ex);
         }
         catch (KeyNotFoundException ex) when (ex.Source is not null && ex.Source.Equals("System.Collections"))
-            {
+        {
             throw new InvalidOperationException("A required dictionary key was not found while building XML nodes.", ex);
         }
         catch (MemberAccessException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("Reflection failed due to inaccessible members. Ensure all properties are public and readable.", ex);
         }
         catch (MethodAccessException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("Method access violation encountered during property inspection.", ex);
         }
         catch (MissingMethodException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("A required accessor method was not found while reading object properties.", ex);
         }
         catch (TargetInvocationException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("An exception was thrown by a property getter during reflection-based extraction.", ex);
         }
         catch (TargetParameterCountException ex) when (ex.Source is not null && ex.Source.Equals("System.Reflection"))
-            {
+        {
             throw new InvalidOperationException("Unexpected parameter count detected while invoking reflected members.", ex);
         }
         catch (XmlException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml"))
-            {
+        {
             throw new InvalidOperationException("XML processing failed. The generated structure is not well-formed.", ex);
         }
         catch (Exception ex)
-            {
+        {
             throw new InvalidOperationException("Failed to build XML from provided multiple objects. Verify that all input objects are reference types and contain readable public properties.", ex);
         }
     }
 
     private static void AppendDataTable(XElement root, DataTable table)
-        {
+    {
         var tableElement = new XElement(table.TableName);
 
         foreach (var rowObject in table.Rows)
-            {
-                if (rowObject is not DataRow row)
+        {
+            if (rowObject is not DataRow row)
                 continue;
             var rowElement = new XElement("Row");
 
             foreach (var columnObject in table.Columns)
-                {
-                    if (columnObject is not DataColumn column)
+            {
+                if (columnObject is not DataColumn column)
                     continue;
                 rowElement.Add(new XElement(column.ColumnName, row[column] ?? String.Empty));
             }

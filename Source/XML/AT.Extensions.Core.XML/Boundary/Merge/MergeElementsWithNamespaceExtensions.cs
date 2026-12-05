@@ -7,116 +7,116 @@ using AT.Extensions.Core.XML.Infrastructure;
 namespace AT.Extensions.Core.XML.Boundary.Merge;
 
 public static class MergeElementsWithNamespaceExtensions
-    {
+{
     public static XDocument MergeElementsWithNamespace(this XDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XElement source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XNode source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XContainer source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XmlDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XmlElement source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this XmlNode source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this string source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this StringBuilder source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this char[] source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this byte[] source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this Stream source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this MemoryStream source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this TextReader source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this FileInfo source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this Uri source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this HttpResponseMessage source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this HttpContent source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this DirectoryInfo source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this JsonDocument source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     public static XDocument MergeElementsWithNamespace(this object source, params XDocument[] documents)
-        {
+    {
         return MergeElementsWithNamespacePrivate(source, documents);
     }
 
     private static XDocument MergeElementsWithNamespacePrivate(object? __xmlSource, params XDocument[] documents)
-        {
+    {
         try
-            {
+        {
             if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
             var source = __xmlSource as XDocument;
             if (source is null) source = XmlExtensionRuntime.ToDocument(__xmlSource);
@@ -126,51 +126,51 @@ public static class MergeElementsWithNamespaceExtensions
 
         }
         catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
-            {
+        {
             throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
         }
         catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("A required argument for MergeElementsWithNamespace was null.", exception);
         }
         catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
-            {
+        {
             throw new InvalidOperationException("An argument supplied to MergeElementsWithNamespace is invalid.", exception);
         }
         catch (XmlException exception) when (exception.LineNumber >= 0)
-            {
+        {
             throw new InvalidOperationException("The XML structure or syntax is invalid for MergeElementsWithNamespace.", exception);
         }
         catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The input format is not valid for MergeElementsWithNamespace.", exception);
         }
         catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
         }
         catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
-            {
+        {
             throw new InvalidOperationException("A required XML source file could not be found.", exception);
         }
         catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("An input or output operation failed during MergeElementsWithNamespace.", exception);
         }
         catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
-            {
+        {
             throw new InvalidOperationException("A stream or reader was disposed before MergeElementsWithNamespace completed.", exception);
         }
         catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The supplied input type is not supported by MergeElementsWithNamespace.", exception);
         }
         catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
-            {
+        {
             throw new InvalidOperationException("The XML operation MergeElementsWithNamespace could not be completed in the current state.", exception);
         }
         catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
-            {
+        {
             throw new InvalidOperationException("MergeElementsWithNamespace could not complete the requested XML operation.", exception);
         }
     }
