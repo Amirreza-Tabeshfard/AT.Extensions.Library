@@ -1,228 +1,214 @@
-﻿using System.Text;
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromBytesExtensions
 {
     public static XDocument BuildXmlFromBytes(this Byte[] data)
     {
-        return BuildInternal(() => data);
+        return BuildInternal(data);
     }
 
     public static XDocument BuildXmlFromBytes(this MemoryStream stream)
     {
-        return BuildInternal(() => stream?.ToArray());
+        return BuildInternal(stream);
     }
 
     public static XDocument BuildXmlFromBytes(this Stream stream)
     {
-        return BuildInternal(() =>
-            {
-                if (stream == null) 
-                    return null;
-
-                using var ms = new MemoryStream();
-                stream.CopyTo(ms);
-                return ms.ToArray();
-            });
+        return BuildInternal(stream);
     }
 
     public static XDocument BuildXmlFromBytes(this String input)
     {
-        return BuildInternal(() =>
-            {
-                if (input == null) 
-                    return null;
-
-                return File.Exists(input)
-                    ? File.ReadAllBytes(input)
-                    : Encoding.UTF8.GetBytes(input);
-            });
+        return BuildInternal(input);
     }
 
     public static XDocument BuildXmlFromBytes(this FileInfo file)
     {
-        return BuildInternal(() => file == null ? null : File.ReadAllBytes(file.FullName));
+        return BuildInternal(file);
     }
 
     public static XDocument BuildXmlFromBytes(this Uri uri)
     {
-        return BuildInternal(() =>
-            {
-                if (uri == null) 
-                    return null;
-
-                if (!uri.IsFile)
-                    throw new InvalidOperationException("Only file URIs are supported.");
-
-                return File.ReadAllBytes(uri.LocalPath);
-            });
+        return BuildInternal(uri);
     }
 
     public static XDocument BuildXmlFromBytes(this XmlDocument document)
     {
-        return BuildInternal(() =>
-            {
-                if (document == null) 
-                    return null;
-
-                return Encoding.UTF8.GetBytes(document.OuterXml);
-            });
+        return BuildInternal(document);
     }
 
     public static XDocument BuildXmlFromBytes(this XDocument document)
     {
-        return BuildInternal(() =>
-            {
-                if (document == null)
-                    return null;
-
-                return Encoding.UTF8.GetBytes(document.ToString(SaveOptions.DisableFormatting));
-            });
+        return BuildInternal(document);
     }
 
     public static XDocument BuildXmlFromBytes(this XElement element)
     {
-        return BuildInternal(() =>
-            {
-                if (element == null) 
-                    return null;
-
-                return Encoding.UTF8.GetBytes(element.ToString(SaveOptions.DisableFormatting));
-            });
+        return BuildInternal(element);
     }
 
     public static XDocument BuildXmlFromBytes(this StringBuilder builder)
     {
-        return BuildInternal(() =>
-            {
-                if (builder == null) 
-                    return null;
-
-                return Encoding.UTF8.GetBytes(builder.ToString());
-            });
+        return BuildInternal(builder);
     }
 
     public static XDocument BuildXmlFromBytes(this TextReader reader)
     {
-        return BuildInternal(() =>
-            {
-                if (reader == null) 
-                    return null;
-
-                return Encoding.UTF8.GetBytes(reader.ReadToEnd());
-            });
+        return BuildInternal(reader);
     }
 
     public static XDocument BuildXmlFromBytes(this BinaryReader reader)
     {
-        return BuildInternal(() =>
-            {
-                if (reader == null) 
-                    return null;
-
-                return reader.ReadBytes((int)reader.BaseStream.Length);
-            });
+        return BuildInternal(reader);
     }
 
     public static XDocument BuildXmlFromBytes(this XmlReader reader)
     {
-        return BuildInternal(() =>
-            {
-                if (reader == null)
-                    return null;
-
-                var doc = XDocument.Load(reader);
-                return Encoding.UTF8.GetBytes(doc.ToString(SaveOptions.DisableFormatting));
-            });
+        return BuildInternal(reader);
     }
 
     public static XDocument BuildXmlFromBytes(this HttpResponseMessage response)
     {
-        return BuildInternal(() =>
-            {
-                if (response == null) 
-                    return null;
-                
-                return response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
-            });
+        return BuildInternal(response);
     }
 
     public static XDocument BuildXmlFromBytes(this IEnumerable<Byte[]> chunks)
     {
-        return BuildInternal(() =>
-            {
-                if (chunks == null)
-                    return null;
-
-                using var ms = new MemoryStream();
-                
-                foreach (var part in from part in chunks
-                                     where part != null
-                                     select part)
-                {
-                    ms.Write(part, 0, part.Length);
-                }
-
-                return ms.ToArray();
-            });
+        return BuildInternal(chunks);
     }
 
-    private static XDocument BuildInternal(Func<Byte[]?> byteProvider)
+    private static XDocument BuildInternal(object? source)
     {
         try
         {
-            if (byteProvider == null)
-                throw new ArgumentNullException(nameof(byteProvider), "Byte provider delegate is null.");
+            if (source is null)
+                throw new ArgumentNullException(nameof(source), "The XML byte source cannot be null.");
 
-            var bytes = byteProvider();
+            var bytes = Array.Empty<Byte>();
 
-            if (bytes == null || bytes.Length == 0)
-                throw new InvalidOperationException("Input data resolved to null or empty Byte array.");
+            if (source is Byte[] byteArray)
+                bytes = byteArray;
+            else if (source is MemoryStream memoryStream)
+                bytes = memoryStream.ToArray();
+            else if (source is Stream stream)
+            {
+                using var output = new MemoryStream();
+                stream.CopyTo(output);
+                bytes = output.ToArray();
+            }
+            else if (source is String input)
+            {
+                if (String.IsNullOrWhiteSpace(input))
+                    throw new ArgumentException("The XML string cannot be empty.", nameof(source));
 
-            using var ms = new MemoryStream(bytes);
-            return XDocument.Load(ms);
+                bytes = File.Exists(input) ? File.ReadAllBytes(input) : Encoding.UTF8.GetBytes(input);
+            }
+            else if (source is FileInfo file)
+            {
+                if (!file.Exists)
+                    throw new FileNotFoundException("The XML file was not found.", file.FullName);
+
+                bytes = File.ReadAllBytes(file.FullName);
+            }
+            else if (source is Uri uri)
+            {
+                if (!uri.IsAbsoluteUri || !uri.IsFile)
+                    throw new ArgumentException("Only absolute file URIs are supported.", nameof(source));
+
+                bytes = File.ReadAllBytes(uri.LocalPath);
+            }
+            else if (source is XmlDocument xmlDocument)
+                bytes = Encoding.UTF8.GetBytes(xmlDocument.OuterXml);
+            else if (source is XDocument xDocument)
+                bytes = Encoding.UTF8.GetBytes(xDocument.ToString(SaveOptions.DisableFormatting));
+            else if (source is XElement xElement)
+                bytes = Encoding.UTF8.GetBytes(xElement.ToString(SaveOptions.DisableFormatting));
+            else if (source is StringBuilder stringBuilder)
+                bytes = Encoding.UTF8.GetBytes(stringBuilder.ToString());
+            else if (source is TextReader textReader)
+                bytes = Encoding.UTF8.GetBytes(textReader.ReadToEnd());
+            else if (source is BinaryReader binaryReader)
+            {
+                using var output = new MemoryStream();
+                var buffer = new Byte[81920];
+                var read = 0;
+                while ((read = binaryReader.BaseStream.Read(buffer, 0, buffer.Length)) > 0)
+                    output.Write(buffer, 0, read);
+                bytes = output.ToArray();
+            }
+            else if (source is XmlReader xmlReader)
+            {
+                var document = XDocument.Load(xmlReader);
+                bytes = Encoding.UTF8.GetBytes(document.ToString(SaveOptions.DisableFormatting));
+            }
+            else if (source is HttpResponseMessage response)
+            {
+                response.EnsureSuccessStatusCode();
+                bytes = response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+            }
+            else if (source is IEnumerable<Byte[]> chunks)
+            {
+                using var output = new MemoryStream();
+                foreach (var chunk in chunks)
+                {
+                    if (chunk is null)
+                        continue;
+                    output.Write(chunk, 0, chunk.Length);
+                }
+                bytes = output.ToArray();
+            }
+            else
+                throw new NotSupportedException("The supplied source type cannot be converted to XML bytes.");
+
+            if (bytes.Length == 0)
+                throw new InvalidOperationException("The XML byte source resolved to an empty payload.");
+
+            using var inputStream = new MemoryStream(bytes, writable: false);
+            return XDocument.Load(inputStream);
         }
-        catch (ArgumentException ex) when (ex.ParamName is not null && ex.ParamName.Equals("byteProvider"))
+        catch (ArgumentNullException ex) when (ex.ParamName is not null && ex.ParamName.Equals("source", StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("An invalid argument was supplied to the Byte provider delegate.", ex);
+            throw new InvalidOperationException("The XML byte source is required.", ex);
         }
-        catch (ArgumentNullException ex) when (ex.ParamName is not null && ex.ParamName.Equals("byteProvider"))
+        catch (ArgumentException ex) when (ex.ParamName is not null && ex.ParamName.Equals("source", StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("The Byte provider delegate argument is null.", ex);
+            throw new InvalidOperationException("The XML byte source has an invalid value.", ex);
         }
-        catch (DecoderFallbackException ex) when (ex.Source is not null && ex.Source.Equals("System.Text.Encoding"))
+        catch (XmlException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml", StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("Byte decoding failed due to invalid character sequence.", ex);
+            throw new InvalidOperationException("The supplied bytes do not contain a well-formed XML document.", ex);
         }
-        catch (InvalidOperationException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml"))
+        catch (UnauthorizedAccessException ex) when (!String.IsNullOrWhiteSpace(ex.Message))
         {
-            throw new InvalidOperationException("XML loading failed due to an invalid operation in XML subsystem.", ex);
+            throw new InvalidOperationException("Access to the XML byte source was denied.", ex);
         }
-        catch (IOException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
+        catch (FileNotFoundException ex) when (ex.FileName is not null)
         {
-            throw new InvalidOperationException("An I/O error occurred while accessing the XML Byte stream.", ex);
+            throw new InvalidOperationException("The requested XML file does not exist.", ex);
         }
-        catch (NotSupportedException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
+        catch (IOException ex) when (!String.IsNullOrWhiteSpace(ex.Message))
         {
-            throw new InvalidOperationException("The underlying stream does not support the requested operation.", ex);
+            throw new InvalidOperationException("An I/O failure occurred while reading XML bytes.", ex);
         }
-        catch (ObjectDisposedException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
+        catch (ObjectDisposedException ex) when (ex.ObjectName is not null || ex.Source is not null)
         {
-            throw new InvalidOperationException("The memory stream was accessed after being disposed.", ex);
+            throw new InvalidOperationException("The XML byte source has already been disposed.", ex);
         }
-        catch (UnauthorizedAccessException ex) when (ex.Source is not null && ex.Source.Equals("System.IO"))
+        catch (InvalidOperationException ex) when (!String.IsNullOrWhiteSpace(ex.Message))
         {
-            throw new InvalidOperationException("Access to the XML source was denied by the operating system.", ex);
+            throw new InvalidOperationException("The XML byte source could not be processed.", ex);
         }
-        catch (XmlException ex) when (ex.Source is not null && ex.Source.Equals("System.Xml"))
+        catch (NotSupportedException ex) when (!String.IsNullOrWhiteSpace(ex.Message))
         {
-            throw new InvalidOperationException("The provided Byte payload does not represent a well-formed XML document.", ex);
+            throw new InvalidOperationException("The supplied XML byte source type or operation is not supported.", ex);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OutOfMemoryException && ex is not StackOverflowException)
         {
-            throw new InvalidOperationException("Unexpected error occurred during XML synchronization.", ex);
+            throw new InvalidOperationException("An unexpected failure occurred while building the XML document from bytes.", ex);
         }
     }
 }

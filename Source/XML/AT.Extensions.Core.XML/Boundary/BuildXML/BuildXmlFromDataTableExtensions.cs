@@ -1,8 +1,9 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.Common;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromDataTableExtensions
 {
     public static XDocument BuildXmlFromDataTable(this DataTable table)
@@ -76,7 +77,7 @@ public static class BuildXmlFromDataTableExtensions
         ArgumentNullException.ThrowIfNull(tableReader);
         return ConvertInternal(tableReader);
     }
-    
+
     public static XDocument BuildXmlFromDataTable(this IDataAdapter adapter)
     {
         ArgumentNullException.ThrowIfNull(adapter);
@@ -112,8 +113,12 @@ public static class BuildXmlFromDataTableExtensions
                                                   let rowElement = new XElement("Row")
                                                   select (row, rowElement))
                 {
-                    foreach (DataColumn column in table.Columns)
+                    foreach (var columnObject in table.Columns)
+                    {
+                        if (columnObject is not DataColumn column)
+                            continue;
                         rowElement.Add(new XElement(column.ColumnName, row[column] == DBNull.Value ? null : row[column]));
+                    }
 
                     tableElement.Add(rowElement);
                 }
@@ -173,13 +178,13 @@ public static class BuildXmlFromDataTableExtensions
         {
             var trTable = new DataTable("TableReader");
 
-            for (int i = 0; i < tableReader.FieldCount; i++)
+            for (var i = 0; i < tableReader.FieldCount; i++)
                 trTable.Columns.Add(tableReader.GetName(i), tableReader.GetFieldType(i));
 
             while (tableReader.Read())
             {
                 var row = trTable.NewRow();
-                for (int i = 0; i < tableReader.FieldCount; i++)
+                for (var i = 0; i < tableReader.FieldCount; i++)
                     row[i] = tableReader.GetValue(i);
                 trTable.Rows.Add(row);
             }
@@ -227,7 +232,7 @@ public static class BuildXmlFromDataTableExtensions
         {
             var dsTables = new DataSet("TableCollectionDataSet");
 
-            for (int i = 0; i < tables.Count; i++)
+            for (var i = 0; i < tables.Count; i++)
                 dsTables.Tables.Add(tables[i].Copy());
 
             return dsTables;

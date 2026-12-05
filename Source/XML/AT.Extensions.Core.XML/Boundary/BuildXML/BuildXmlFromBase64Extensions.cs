@@ -1,8 +1,9 @@
-﻿using System.Text;
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromBase64Extensions
 {
     public static XmlDocument BuildXmlFromBase64(this String input)
@@ -87,108 +88,54 @@ public static class BuildXmlFromBase64Extensions
             if (source is null)
                 throw new ArgumentNullException(nameof(source), "Input source cannot be null.");
 
-            String base64;
-
-            switch (source)
+            var base64 = String.Empty;
+            if (source is String stringSource)
+                base64 = stringSource;
+            else if (source is Byte[] bytes)
+                base64 = Convert.ToBase64String(bytes);
+            else if (source is MemoryStream memoryStream)
+                base64 = Convert.ToBase64String(memoryStream.ToArray());
+            else if (source is FileStream fileStream)
             {
-                case String s:
-                    {
-                        base64 = s;
-                    }
-                    break;
-
-                case Byte[] bytes:
-                    {
-                        base64 = Convert.ToBase64String(bytes);
-                    }
-                    break;
-
-                case MemoryStream ms:
-                    {
-                        base64 = Convert.ToBase64String(ms.ToArray());
-                    }
-                    break;
-
-                case FileStream fs:
-                    {
-                        using var m = new MemoryStream();
-                        fs.CopyTo(m);
-                        base64 = Convert.ToBase64String(m.ToArray());
-                    }
-                    break;
-
-                case Stream stream:
-                    {
-                        using var m = new MemoryStream();
-                        stream.CopyTo(m);
-                        base64 = Convert.ToBase64String(m.ToArray());
-                    }
-                    break;
-
-                case FileInfo fi:
-                    {
-                        base64 = Convert.ToBase64String(File.ReadAllBytes(fi.FullName));
-                    }
-                    break;
-
-                case Uri uri:
-                    {
-                        base64 = File.Exists(uri.LocalPath)
-                                 ? Convert.ToBase64String(File.ReadAllBytes(uri.LocalPath))
-                                 : throw new FileNotFoundException("The file specified by the Uri was not found.", uri.LocalPath);
-                    }
-                    break;
-
-                case StringBuilder sb:
-                    {
-                        base64 = sb.ToString();
-                    }
-                    break;
-
-                case TextReader tr:
-                    {
-                        base64 = tr.ReadToEnd();
-                    }
-                    break;
-
-                case XmlReader xr:
-                    {
-                        base64 = xr.ReadOuterXml();
-                    }
-                    break;
-
-                case XmlDocument xd:
-                    {
-                        base64 = xd.OuterXml;
-                    }
-                    break;
-
-                case XDocument xdoc:
-                    {
-                        base64 = xdoc.ToString(SaveOptions.DisableFormatting);
-                    }
-                    break;
-
-                case XElement xe:
-                    {
-                        base64 = xe.ToString(SaveOptions.DisableFormatting);
-                    }
-                    break;
-
-                case HttpContent hc:
-                    {
-                        base64 = hc.ReadAsStringAsync().GetAwaiter().GetResult();
-                    }
-                    break;
-
-                default:
-                    throw new NotSupportedException($"The provided input type '{source.GetType().FullName}' is not supported.");
+                using var memory = new MemoryStream();
+                fileStream.CopyTo(memory);
+                base64 = Convert.ToBase64String(memory.ToArray());
             }
+            else if (source is Stream stream)
+            {
+                using var memory = new MemoryStream();
+                stream.CopyTo(memory);
+                base64 = Convert.ToBase64String(memory.ToArray());
+            }
+            else if (source is FileInfo fileInfo)
+                base64 = Convert.ToBase64String(File.ReadAllBytes(fileInfo.FullName));
+            else if (source is Uri uri)
+            {
+                if (!File.Exists(uri.LocalPath))
+                    throw new FileNotFoundException("The file specified by the Uri was not found.", uri.LocalPath);
+                base64 = Convert.ToBase64String(File.ReadAllBytes(uri.LocalPath));
+            }
+            else if (source is StringBuilder stringBuilder)
+                base64 = stringBuilder.ToString();
+            else if (source is TextReader textReader)
+                base64 = textReader.ReadToEnd();
+            else if (source is XmlReader xmlReader)
+                base64 = xmlReader.ReadOuterXml();
+            else if (source is XmlDocument xmlDocument)
+                base64 = xmlDocument.OuterXml;
+            else if (source is XDocument xmlLinqDocument)
+                base64 = xmlLinqDocument.ToString(SaveOptions.DisableFormatting);
+            else if (source is XElement xmlElement)
+                base64 = xmlElement.ToString(SaveOptions.DisableFormatting);
+            else if (source is HttpContent httpContent)
+                base64 = httpContent.ReadAsStringAsync().GetAwaiter().GetResult();
+            else
+                throw new NotSupportedException($"The provided input type '{source.GetType().FullName}' is not supported.");
 
             if (String.IsNullOrWhiteSpace(base64))
                 throw new InvalidOperationException("Resolved Base64 content is empty.");
 
-            Byte[] xmlBytes;
+            var xmlBytes = Array.Empty<Byte>();
 
             try
             {

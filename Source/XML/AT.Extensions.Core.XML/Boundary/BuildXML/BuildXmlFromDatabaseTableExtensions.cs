@@ -1,9 +1,10 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.Common;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromDatabaseTableExtensions
 {
     public static XDocument BuildXmlFromDatabaseTable(this DataTable table)
@@ -139,59 +140,41 @@ public static class BuildXmlFromDatabaseTableExtensions
 
     private static DataTable ResolveToDataTable(Object source)
     {
-        switch (source)
+        if (source is DataTable table)
+            return table;
+        if (source is DataView view)
+            return view.ToTable();
+        if (source is DataSet dataSet)
         {
-            case DataTable dt:
-                return dt;
-
-            case DataView dv:
-                return dv.ToTable();
-
-            case DataSet ds:
-                {
-                    if (ds.Tables.Count == 0)
-                        throw new InvalidOperationException("DataSet does not contain any DataTable.");
-                }
-                return ds.Tables[0];
-
-            case DataRow row:
-                return row.Table ?? throw new InvalidOperationException("DataRow is not attached to a DataTable.");
-
-            case DataRowCollection rows:
-                {
-                    if (rows.Count == 0)
-                        throw new InvalidOperationException("DataRowCollection is empty.");
-                }
-                return rows[0].Table ?? throw new InvalidOperationException("DataRowCollection has no owning DataTable.");
-
-            case IDataReader reader:
-                return LoadFromReader(reader);
-
-            case DbCommand dbCommand:
-                return ExecuteCommand(dbCommand);
-
-            case IDbCommand command:
-                return ExecuteCommand(command);
-
-            case DbDataAdapter adapter:
-                return FillFromAdapter(adapter);
-
-            case XmlDocument xml:
-                return ConvertXmlToTable(XDocument.Parse(xml.OuterXml));
-
-            case XDocument xdoc:
-                return ConvertXmlToTable(xdoc);
-
-            case System.Collections.IEnumerable enumerable:
-                return ConvertEnumerableToTable(enumerable);
-
-            case DbConnection:
-            case IDbConnection:
-                throw new InvalidOperationException("Connection alone is insufficient. A command or reader context is required.");
-
-            default:
-                throw new NotSupportedException($"Type '{source.GetType().FullName}' is not supported by BuildXmlFromDatabaseTable.");
+            if (dataSet.Tables.Count == 0)
+                throw new InvalidOperationException("DataSet does not contain any DataTable.");
+            return dataSet.Tables[0];
         }
+        if (source is DataRow row)
+            return row.Table ?? throw new InvalidOperationException("DataRow is not attached to a DataTable.");
+        if (source is DataRowCollection rows)
+        {
+            if (rows.Count == 0)
+                throw new InvalidOperationException("DataRowCollection is empty.");
+            return rows[0].Table ?? throw new InvalidOperationException("DataRowCollection has no owning DataTable.");
+        }
+        if (source is IDataReader dataReader)
+            return LoadFromReader(dataReader);
+        if (source is DbCommand databaseCommand)
+            return ExecuteCommand(databaseCommand);
+        if (source is IDbCommand command)
+            return ExecuteCommand(command);
+        if (source is DbDataAdapter adapter)
+            return FillFromAdapter(adapter);
+        if (source is XmlDocument xmlDocument)
+            return ConvertXmlToTable(XDocument.Parse(xmlDocument.OuterXml));
+        if (source is XDocument xmlLinqDocument)
+            return ConvertXmlToTable(xmlLinqDocument);
+        if (source is System.Collections.IEnumerable enumerable)
+            return ConvertEnumerableToTable(enumerable);
+        if (source is DbConnection || source is IDbConnection)
+            throw new InvalidOperationException("Connection alone is insufficient. A command or reader context is required.");
+        throw new NotSupportedException($"Type '{source.GetType().FullName}' is not supported by BuildXmlFromDatabaseTable.");
     }
 
     private static DataTable LoadFromReader(IDataReader reader)
@@ -225,7 +208,7 @@ public static class BuildXmlFromDatabaseTableExtensions
         var table = new DataTable("Items");
         table.Columns.Add("Value");
 
-        foreach (Object item in enumerable)
+        foreach (var item in enumerable)
             table.Rows.Add(item?.ToString());
 
         return table;
@@ -237,7 +220,7 @@ public static class BuildXmlFromDatabaseTableExtensions
             throw new InvalidOperationException("XML document has no root element.");
 
         var table = new DataTable(doc.Root.Name.LocalName);
-        bool initialized = false;
+        var initialized = false;
 
         foreach (var row in doc.Root.Elements())
         {
@@ -263,12 +246,18 @@ public static class BuildXmlFromDatabaseTableExtensions
     {
         var root = new XElement(String.IsNullOrWhiteSpace(table.TableName) ? "Table" : table.TableName);
 
-        foreach (DataRow row in table.Rows)
+        foreach (var rowObject in table.Rows)
         {
+            if (rowObject is not DataRow row)
+                continue;
             var rowElement = new XElement("Row");
 
-            foreach (DataColumn col in table.Columns)
-                rowElement.Add(new XElement(col.ColumnName, row[col]?.ToString()));
+            foreach (var columnObject in table.Columns)
+            {
+                if (columnObject is not DataColumn column)
+                    continue;
+                rowElement.Add(new XElement(column.ColumnName, row[column]?.ToString()));
+            }
 
             root.Add(rowElement);
         }

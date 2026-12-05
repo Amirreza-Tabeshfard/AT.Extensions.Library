@@ -7,6 +7,7 @@ using System.Xml;
 using System.Xml.Linq;
 
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromBsonExtenstions
 {
     public static XDocument BuildXmlFromBson(this BsonDocument source)

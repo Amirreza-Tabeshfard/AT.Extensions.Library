@@ -1,12 +1,176 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Xml;
+using System.Xml.Linq;
+using AT.Extensions.Core.XML.Infrastructure;
 
-namespace AT.Extensions.Core.XML.Comparison.Is
-{
-    internal class IsAnyDescendantEqualExtensions
+namespace AT.Extensions.Core.XML.Comparison.Is;
+
+public static class IsAnyDescendantEqualExtensions
     {
+    public static bool IsAnyDescendantEqual(this XDocument left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XElement left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XNode left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XContainer left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XmlDocument left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XmlElement left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this XmlNode left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this string left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this StringBuilder left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this char[] left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this byte[] left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this Stream left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this MemoryStream left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this TextReader left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this FileInfo left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this Uri left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this HttpResponseMessage left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this HttpContent left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this DirectoryInfo left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this JsonDocument left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    public static bool IsAnyDescendantEqual(this object left, XNode right)
+        {
+        return IsAnyDescendantEqualPrivate(left, right);
+    }
+
+    private static bool IsAnyDescendantEqualPrivate(object? __xmlSource, XNode right)
+        {
+        try
+            {
+            if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
+            var left = __xmlSource as XNode;
+            if (left is null) left = XmlExtensionRuntime.ToDocument(__xmlSource);
+            ArgumentNullException.ThrowIfNull(left);
+            ArgumentNullException.ThrowIfNull(right);
+            return XmlComparisonRuntime.HasCommon(XmlComparisonRuntime.DescendantEntries(left), XmlComparisonRuntime.DescendantEntries(right));
+
+        }
+        catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
+            {
+            throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
+        }
+        catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+            {
+            throw new InvalidOperationException("A required argument for IsAnyDescendantEqual was null.", exception);
+        }
+        catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+            {
+            throw new InvalidOperationException("An argument supplied to IsAnyDescendantEqual is invalid.", exception);
+        }
+        catch (XmlException exception) when (exception.LineNumber >= 0)
+            {
+            throw new InvalidOperationException("The XML structure or syntax is invalid for IsAnyDescendantEqual.", exception);
+        }
+        catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+            {
+            throw new InvalidOperationException("The input format is not valid for IsAnyDescendantEqual.", exception);
+        }
+        catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+            {
+            throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
+        }
+        catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
+            {
+            throw new InvalidOperationException("A required XML source file could not be found.", exception);
+        }
+        catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+            {
+            throw new InvalidOperationException("An input or output operation failed during IsAnyDescendantEqual.", exception);
+        }
+        catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
+            {
+            throw new InvalidOperationException("A stream or reader was disposed before IsAnyDescendantEqual completed.", exception);
+        }
+        catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+            {
+            throw new InvalidOperationException("The supplied input type is not supported by IsAnyDescendantEqual.", exception);
+        }
+        catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+            {
+            throw new InvalidOperationException("The XML operation IsAnyDescendantEqual could not be completed in the current state.", exception);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
+            {
+            throw new InvalidOperationException("IsAnyDescendantEqual could not complete the requested XML operation.", exception);
+        }
     }
 }
