@@ -1,10 +1,5 @@
-using System.Collections;
-using System.Reflection;
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromEnvironmentVariablesExtensions
 {
     public static XDocument BuildXmlFromEnvironmentVariables(this XDocument document)

@@ -1,6 +1,5 @@
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromDictionaryExtensions
 {
     public static XDocument BuildXmlFromDictionary(this Dictionary<String, String> dictionary)

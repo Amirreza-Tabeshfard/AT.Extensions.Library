@@ -1,10 +1,3 @@
-using System.Text;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-using System.Xml.XPath;
-using AT.Extensions.Core.XML.Infrastructure;
-
 namespace AT.Extensions.Core.XML.Boundary.Validate;
 
 public static class ValidateXmlAgainstXPathExpressionExtensions

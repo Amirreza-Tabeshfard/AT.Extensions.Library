@@ -1,7 +1,5 @@
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromTarArchiveExtensions
 {
     public static XmlDocument BuildXmlFromTarArchive(this String tarFilePath)

@@ -1,9 +1,3 @@
-using System.IO.Compression;
-using System.Net;
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlToGzipStreamExtensions
 {

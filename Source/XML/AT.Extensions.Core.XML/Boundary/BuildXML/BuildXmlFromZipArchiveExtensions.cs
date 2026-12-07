@@ -1,9 +1,5 @@
-using System.IO.Compression;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromZipArchiveExtensions
 {
     public static XDocument BuildXmlFromZipArchive(this ZipArchive zipArchive)
@@ -92,9 +88,9 @@ public static class BuildXmlFromZipArchiveExtensions
                 foreach (var entry in archiveInput.Entries)
                     if (!String.IsNullOrWhiteSpace(entry.Name))
                     {
-                    var element = new XElement("File", entry.Name);
-                    xmlDoc.Root.Add(element);
-                }
+                        var element = new XElement("File", entry.Name);
+                        xmlDoc.Root.Add(element);
+                    }
             }
             else if (input is FileInfo fileInfoInput)
             {

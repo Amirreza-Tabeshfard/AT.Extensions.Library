@@ -1,13 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Specialized;
-using System.Data;
-using System.Dynamic;
-using System.Reflection;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-
-namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+﻿namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 
 public static class BuildXmlFromDynamicObjectExtenstions
 {

@@ -1,8 +1,5 @@
-using System.Net;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromUrlExtensions
 {
     public static XmlDocument BuildXmlFromUrl(this String url)

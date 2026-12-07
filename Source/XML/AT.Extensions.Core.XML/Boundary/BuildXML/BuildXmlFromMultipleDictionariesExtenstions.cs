@@ -1,6 +1,5 @@
-﻿using System.Xml.Linq;
+﻿namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 
-namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 public static class BuildXmlFromMultipleDictionariesExtenstions
 {
     public static String BuildXmlFromMultipleDictionaries(this Dictionary<String, String> input)

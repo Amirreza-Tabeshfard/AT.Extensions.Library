@@ -1,8 +1,3 @@
-using System.Collections;
-using System.Xml;
-using System.Xml.Linq;
-using AT.Extensions.Core.XML.Infrastructure;
-
 namespace AT.Extensions.Core.XML.Creation.Create;
 
 public static class CreateElementFromListExtensions

@@ -1,10 +1,3 @@
-using System.IO.Compression;
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-using AT.Extensions.Core.XML.Infrastructure;
-using Snappier;
-
 namespace AT.Extensions.Core.XML.Boundary.Decompress;
 
 public static class DecompressXmlUsingSnappyExtensions

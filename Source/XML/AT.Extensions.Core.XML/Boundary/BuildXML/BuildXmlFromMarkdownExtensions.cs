@@ -1,6 +1,5 @@
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromMarkdownExtensions
 {
     public static XDocument BuildXmlFromMarkdown(this String markdownContent)

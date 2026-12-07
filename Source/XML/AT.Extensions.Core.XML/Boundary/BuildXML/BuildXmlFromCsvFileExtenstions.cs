@@ -1,9 +1,4 @@
-﻿using Microsoft.VisualBasic.FileIO;
-using System.Data;
-using System.Text;
-using System.Xml.Linq;
-
-namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+﻿namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 
 public static class BuildXmlFromCsvFileExtenstions
 {

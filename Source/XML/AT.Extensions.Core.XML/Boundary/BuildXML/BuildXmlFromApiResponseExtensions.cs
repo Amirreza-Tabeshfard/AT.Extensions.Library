@@ -1,8 +1,5 @@
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromApiResponseExtensions
 {
     public static XDocument BuildXmlFromApiResponse(this String input)

@@ -1,6 +1,3 @@
-using System.Text;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Infrastructure;
 
 internal static class XmlComparisonRuntime

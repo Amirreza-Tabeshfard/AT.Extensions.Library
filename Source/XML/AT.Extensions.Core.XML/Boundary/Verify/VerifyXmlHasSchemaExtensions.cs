@@ -1,10 +1,3 @@
-using System.Text;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-using System.Xml.Schema;
-using AT.Extensions.Core.XML.Infrastructure;
-
 namespace AT.Extensions.Core.XML.Boundary.Verify;
 
 public static class VerifyXmlHasSchemaExtensions

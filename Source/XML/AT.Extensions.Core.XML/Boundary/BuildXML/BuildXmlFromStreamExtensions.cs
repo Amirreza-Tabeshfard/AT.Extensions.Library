@@ -1,8 +1,5 @@
-using System.Net.Sockets;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromStreamExtensions
 {
     public static XmlDocument BuildXmlFromStream(this Stream stream)

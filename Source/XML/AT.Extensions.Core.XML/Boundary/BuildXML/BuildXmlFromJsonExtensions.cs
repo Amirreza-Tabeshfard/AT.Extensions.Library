@@ -1,9 +1,5 @@
-using System.Text.Json;
-using System.Dynamic;
-using System.Xml.Linq;
-using Newtonsoft.Json.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromJsonExtensions
 {
     public static XDocument BuildXmlFromJson(this String json)

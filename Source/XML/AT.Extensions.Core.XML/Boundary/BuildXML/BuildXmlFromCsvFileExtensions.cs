@@ -1,9 +1,5 @@
-using System.Data;
-using System.Text;
-using System.Xml.Linq;
-using Microsoft.VisualBasic.FileIO;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromCsvFileExtensions
 {
     public static XDocument BuildXmlFromCsvFile(this String filePath)
@@ -143,7 +139,7 @@ public static class BuildXmlFromCsvFileExtensions
             {
                 var rowElement = new XElement("Row");
                 for (var i = 0; i < row.Count; i++)
-                rowElement.Add(new XElement($"Col{i + 1}", row[i]));
+                    rowElement.Add(new XElement($"Col{i + 1}", row[i]));
                 root.Add(rowElement);
             }
             xDoc.Add(root);

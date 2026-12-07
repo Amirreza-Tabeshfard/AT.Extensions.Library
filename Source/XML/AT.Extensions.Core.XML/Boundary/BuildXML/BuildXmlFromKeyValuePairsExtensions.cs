@@ -1,7 +1,5 @@
-using System.Collections;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromKeyValuePairsExtensions
 {
     public static XElement BuildXmlFromKeyValuePairs(this Dictionary<String, String> source)

@@ -1,6 +1,3 @@
-using System.Text;
-using System.Xml;
-
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlUsingHuffmanExtensions
 {

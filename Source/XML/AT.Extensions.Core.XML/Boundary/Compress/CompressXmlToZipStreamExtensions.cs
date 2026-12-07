@@ -1,9 +1,3 @@
-using System.IO.Compression;
-using System.Net;
-using System.Security;
-using System.Text;
-using System.Xml;
-
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlToZipStreamExtensions
 {

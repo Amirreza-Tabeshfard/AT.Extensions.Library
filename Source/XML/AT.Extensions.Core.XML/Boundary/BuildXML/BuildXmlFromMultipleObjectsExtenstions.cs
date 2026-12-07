@@ -1,11 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Specialized;
-using System.Data;
-using System.Reflection;
-using System.Xml;
-using System.Xml.Linq;
+﻿namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 
-namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 public static class BuildXmlFromMultipleObjectsExtenstions
 {
     public static XDocument BuildXmlFromMultipleObjects(this Object[] input)

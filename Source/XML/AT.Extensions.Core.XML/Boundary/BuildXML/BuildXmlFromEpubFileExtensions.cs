@@ -1,8 +1,5 @@
-using System.Collections.ObjectModel;
-using System.IO.Compression;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromEpubFileExtensions
 {
     public static XDocument BuildXmlFromEpubFile(this String epubPath)
@@ -123,7 +120,7 @@ public static class BuildXmlFromEpubFileExtensions
             {
                 var buffer = new Byte[roBytes.Count];
                 for (var i = 0; i < roBytes.Count; i++)
-                buffer[i] = roBytes[i];
+                    buffer[i] = roBytes[i];
 
                 archive = new ZipArchive(new MemoryStream(buffer), ZipArchiveMode.Read, false);
             }

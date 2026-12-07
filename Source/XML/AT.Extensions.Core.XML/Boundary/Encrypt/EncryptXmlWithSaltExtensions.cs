@@ -1,10 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-using AT.Extensions.Core.XML.Infrastructure;
-
 namespace AT.Extensions.Core.XML.Boundary.Encrypt;
 
 public static class EncryptXmlWithSaltExtensions

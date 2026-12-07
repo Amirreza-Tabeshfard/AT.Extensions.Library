@@ -1,9 +1,5 @@
-using System.Data;
-using System.Data.Common;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromDatabaseTableExtensions
 {
     public static XDocument BuildXmlFromDatabaseTable(this DataTable table)

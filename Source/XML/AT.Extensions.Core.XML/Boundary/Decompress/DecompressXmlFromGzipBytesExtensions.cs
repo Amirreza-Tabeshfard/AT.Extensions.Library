@@ -1,6 +1,3 @@
-using System.IO.Compression;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.Decompress;
 public static class DecompressXmlFromGzipBytesExtensions
 {

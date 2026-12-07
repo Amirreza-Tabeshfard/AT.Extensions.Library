@@ -1,11 +1,3 @@
-using System.IO.Compression;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
-using System.Xml.Schema;
-
 namespace AT.Extensions.Core.XML.Infrastructure;
 
 internal static class XmlExtensionRuntime

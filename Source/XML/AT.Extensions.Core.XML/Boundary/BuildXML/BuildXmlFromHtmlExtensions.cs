@@ -1,9 +1,5 @@
-using System.Collections.ObjectModel;
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-
 namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+
 public static class BuildXmlFromHtmlExtensions
 {
     public static XDocument BuildXmlFromHtml(this String html)

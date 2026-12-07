@@ -1,6 +1,3 @@
-using System.IO.Compression;
-using System.Xml;
-
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlToZipArchiveExtensions
 {

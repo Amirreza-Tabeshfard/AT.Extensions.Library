@@ -1,9 +1,3 @@
-using System.IO.Compression;
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-using Snappier;
-
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlUsingSnappyExtensions
 {

@@ -1,8 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.IO.Compression;
-using System.Xml.Linq;
-
-namespace AT.Extensions.Core.XML.Boundary.BuildXML;
+﻿namespace AT.Extensions.Core.XML.Boundary.BuildXML;
 
 public static class BuildXmlFromEpubFileExtenstions
 {
