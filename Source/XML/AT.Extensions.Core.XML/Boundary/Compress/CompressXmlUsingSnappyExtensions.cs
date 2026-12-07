@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using Snappier;
 
 namespace AT.Extensions.Core.XML.Boundary.Compress;
 public static class CompressXmlUsingSnappyExtensions
@@ -161,7 +162,7 @@ public static class CompressXmlUsingSnappyExtensions
             var inputBytes = Encoding.UTF8.GetBytes(xmlContent);
 
             using var outputStream = new MemoryStream();
-            using (var compressionStream = new DeflateStream(outputStream, CompressionLevel.Optimal, true))
+            using (var compressionStream = new SnappyStream(outputStream, CompressionMode.Compress, leaveOpen: true))
             {
                 compressionStream.Write(inputBytes, 0, inputBytes.Length);
             }

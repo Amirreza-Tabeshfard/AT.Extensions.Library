@@ -2,78 +2,44 @@
 
 	<PropertyGroup>
 		<TargetFrameworks>net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+		<LangVersion>10.0</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<PackageOutputPath>..\..\[ Packages ]</PackageOutputPath>
 		<PackageId>AT.Extensions.Core.XML</PackageId>
-		<Title>Extensions (Library)</Title>
+		<Title>AT.Extensions.Core.XML</Title>
 		<Authors>Amirreza Tabeshfard</Authors>
 		<Company>Amirreza Tabeshfard</Company>
-		<Description>AT.Extensions.Core.XML is currently developed with a strong focus on the XMLExtension module, providing a targeted set of extension methods for working with XML within the .NET ecosystem. This module is designed to simplify the processing, reading, transformation, and management of XML structures, eliminating the need for repetitive and scattered code while offering a unified and standardized approach. All methods are implemented in accordance with clean coding principles and common development patterns to enhance readability and maintainability, while reducing the likelihood of common errors associated with XML data handling. The library’s modular architecture ensures that by simply importing the relevant namespace, developers gain access to a cohesive and practical set of XML capabilities. As a result, this version of the library is specifically optimized for efficient interaction with XML and provides a reliable, high-performance foundation for building systems that work extensively with structured data.</Description>
+		<Description>A comprehensive collection of C# extension methods for building, loading, parsing, querying, validating, comparing, merging, converting, compressing, encrypting, and modifying XML documents. Supports LINQ to XML, XmlDocument, streams, files, HTTP content, JSON, BSON, and common XML-processing workflows.</Description>
 		<Product>AT.Extensions.Core.XML</Product>
 		<Copyright>Copyright 2026 (c) Amirreza Tabeshfard. All rights reserved.</Copyright>
-		<PackageProjectUrl>https://github.com/amirreza-tabeshfard/AT.Extensions.Core.XML</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/amirreza-tabeshfard/AT.Extensions.Core.XML</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Amirreza-Tabeshfard/AT.Extensions.Library/tree/master/Source/XML/AT.Extensions.Core.XML</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Amirreza-Tabeshfard/AT.Extensions.Library</RepositoryUrl>
 		<PackageTags>XML; XMLExtension; XMLExtensions;</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
 		<RepositoryType>git</RepositoryType>
-		<Version>1.0.0-Preview-01</Version>
-		<PackageReadmeFile>XMLExtension.md</PackageReadmeFile>
+		<Version>1.0.0</Version>
+		<PackageReadmeFile>AT.Extensions.Core.XML.md</PackageReadmeFile>
 		<PackageIcon>Logo.jpg</PackageIcon>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <None Include="..\Assets\Logo.jpg">
-	    <Pack>True</Pack>
-	    <PackagePath>\</PackagePath>
-	  </None>
-	  <None Include="..\Assets\XMLExtension.md">
-	    <Pack>True</Pack>
-	    <PackagePath>\</PackagePath>
-	  </None>
+		<None Include="..\Assets\Logo.jpg">
+			<Pack>true</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\Assets\AT.Extensions.Core.XML.md">
+			<Pack>true</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
 		<PackageReference Include="MongoDB.Bson" Version="3.14.1" />
-		<PackageReference Include="Google.Protobuf" Version="3.36.2" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net7.0' ">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.20" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="7.0.20" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.20" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="7.0.0" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.34" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.34" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.34" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.23" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.23" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.23" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.23" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.15" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0' ">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+		<PackageReference Include="Snappier" Version="1.3.3" />
+		<PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
 	</ItemGroup>
 
 </Project>

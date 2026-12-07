@@ -1,12 +1,34 @@
+using System.IO.Compression;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 using AT.Extensions.Core.XML.Infrastructure;
+using Snappier;
 
 namespace AT.Extensions.Core.XML.Boundary.Decompress;
 
 public static class DecompressXmlUsingSnappyExtensions
 {
+    public static XDocument DecompressXmlUsingSnappy(this byte[] source)
+    {
+        return DecompressXmlUsingSnappyPrivate(source, DecompressSnappyBytes);
+    }
+
+    public static XDocument DecompressXmlUsingSnappy(this MemoryStream source)
+    {
+        return DecompressXmlUsingSnappyPrivate(source, DecompressSnappyBytes);
+    }
+
+    public static XDocument DecompressXmlUsingSnappy(this Stream source)
+    {
+        return DecompressXmlUsingSnappyPrivate(source, DecompressSnappyBytes);
+    }
+
+    public static XDocument DecompressXmlUsingSnappy(this FileInfo source)
+    {
+        return DecompressXmlUsingSnappyPrivate(source, DecompressSnappyBytes);
+    }
+
     public static XDocument DecompressXmlUsingSnappy(this byte[] source, Func<byte[], byte[]> decompressor)
     {
         return DecompressXmlUsingSnappyPrivate(source, decompressor);
@@ -60,6 +82,15 @@ public static class DecompressXmlUsingSnappyExtensions
     public static XDocument DecompressXmlUsingSnappy(this object source, Func<byte[], byte[]> decompressor)
     {
         return DecompressXmlUsingSnappyPrivate(source, decompressor);
+    }
+
+    private static byte[] DecompressSnappyBytes(byte[] source)
+    {
+        using var inputStream = new MemoryStream(source, writable: false);
+        using var decompressionStream = new SnappyStream(inputStream, CompressionMode.Decompress);
+        using var outputStream = new MemoryStream();
+        decompressionStream.CopyTo(outputStream);
+        return outputStream.ToArray();
     }
 
     private static XDocument DecompressXmlUsingSnappyPrivate(object? __xmlSource, Func<byte[], byte[]> decompressor)

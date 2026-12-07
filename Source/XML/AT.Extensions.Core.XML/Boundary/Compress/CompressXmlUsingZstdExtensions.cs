@@ -1,3 +1,4 @@
+using ZstdSharp;
 using System.IO.Compression;
 using System.Text;
 using System.Xml;
@@ -165,12 +166,8 @@ public static class CompressXmlUsingZstdExtensions
             var normalizedXml = xmlDoc.OuterXml;
             var xmlBytes = Encoding.UTF8.GetBytes(normalizedXml);
 
-            using var outputStream = new MemoryStream();
-            using (var zstdStream = new ZLibStream(outputStream, CompressionLevel.SmallestSize, true))
-            {
-                zstdStream.Write(xmlBytes, 0, xmlBytes.Length);
-            }
-            return outputStream.ToArray();
+            using var compressor = new Compressor(3);
+            return compressor.Wrap(xmlBytes).ToArray();
         }
         catch (ArgumentException ex) when (ex.ParamName is not null && ex.ParamName.Equals("input"))
         {

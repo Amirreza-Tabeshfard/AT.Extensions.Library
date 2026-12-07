@@ -1,3 +1,4 @@
+using ZstdSharp;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -7,6 +8,26 @@ namespace AT.Extensions.Core.XML.Boundary.Decompress;
 
 public static class DecompressXmlUsingZstdExtensions
 {
+    public static XDocument DecompressXmlUsingZstd(this byte[] source)
+    {
+        return DecompressXmlUsingZstdPrivate(source, DecompressZstdBytes);
+    }
+
+    public static XDocument DecompressXmlUsingZstd(this MemoryStream source)
+    {
+        return DecompressXmlUsingZstdPrivate(source, DecompressZstdBytes);
+    }
+
+    public static XDocument DecompressXmlUsingZstd(this Stream source)
+    {
+        return DecompressXmlUsingZstdPrivate(source, DecompressZstdBytes);
+    }
+
+    public static XDocument DecompressXmlUsingZstd(this FileInfo source)
+    {
+        return DecompressXmlUsingZstdPrivate(source, DecompressZstdBytes);
+    }
+
     public static XDocument DecompressXmlUsingZstd(this byte[] source, Func<byte[], byte[]> decompressor)
     {
         return DecompressXmlUsingZstdPrivate(source, decompressor);
@@ -60,6 +81,12 @@ public static class DecompressXmlUsingZstdExtensions
     public static XDocument DecompressXmlUsingZstd(this object source, Func<byte[], byte[]> decompressor)
     {
         return DecompressXmlUsingZstdPrivate(source, decompressor);
+    }
+
+    private static byte[] DecompressZstdBytes(byte[] source)
+    {
+        using var decompressor = new Decompressor();
+        return decompressor.Unwrap(source).ToArray();
     }
 
     private static XDocument DecompressXmlUsingZstdPrivate(object? __xmlSource, Func<byte[], byte[]> decompressor)
