@@ -46,7 +46,7 @@ internal static class XmlExtensionRuntime
         {
             if (!directory.Exists)
                 throw new DirectoryNotFoundException(directory.FullName);
-            var xmlFiles = directory.EnumerateFiles("*.xml", SearchOption.TopDirectoryOnly).ToList();
+            var xmlFiles = directory.EnumerateFiles("*.xml", System.IO.SearchOption.TopDirectoryOnly).ToList();
             for (var leftIndex = 0; leftIndex < xmlFiles.Count - 1; leftIndex++)
             {
                 for (var rightIndex = leftIndex + 1; rightIndex < xmlFiles.Count; rightIndex++)

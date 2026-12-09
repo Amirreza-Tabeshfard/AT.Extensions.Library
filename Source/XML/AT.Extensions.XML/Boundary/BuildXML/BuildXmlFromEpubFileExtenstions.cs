@@ -154,7 +154,7 @@ public static class BuildXmlFromEpubFileExtenstions
                 var root = new XElement("EpubDirectory",
                     new XAttribute("path", di.FullName));
 
-                foreach (var file in di.GetFiles("*", SearchOption.AllDirectories))
+                foreach (var file in di.GetFiles("*", System.IO.SearchOption.AllDirectories))
                     root.Add(new XElement("File", new XAttribute("name", file.Name), new XAttribute("length", file.Length)));
 
                 return new XDocument(root);

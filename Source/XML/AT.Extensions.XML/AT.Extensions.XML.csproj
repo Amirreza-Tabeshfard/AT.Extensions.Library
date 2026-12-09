@@ -25,11 +25,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None Include="..\Assets\Logo.jpg">
+		<None Include="..\..\Assets\Logo.jpg">
 			<Pack>true</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
-		<None Include="..\Assets\AT.Extensions.XML.md">
+		<None Include="..\..\Assets\AT.Extensions.XML.md">
 			<Pack>true</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
