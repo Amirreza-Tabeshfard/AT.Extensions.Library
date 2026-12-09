@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Order orderId="ORD-2026-002" status="Submitted">
+  <CreatedAt>2026-12-02T09:00:00Z</CreatedAt>
+  <Customer id="CUS-1002">
+    <FullName>Arman Test</FullName>
+    <Email />
+  </Customer>
+  <Items>
+    <Item id="LINE-101" sku="INVALID-001" quantity="0" unitPrice="-3.00">
+      <ProductName>Invalid Sample</ProductName>
+    </Item>
+  </Items>
+  <Payment method="Cash">
+    <PaymentStatus>Pending</PaymentStatus>
+    <Amount currency="EUR">0.00</Amount>
+  </Payment>
+</Order>

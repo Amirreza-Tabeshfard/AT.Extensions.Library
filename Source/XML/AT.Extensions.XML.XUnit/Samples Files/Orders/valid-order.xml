@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Order orderId="ORD-2026-001" status="Submitted" channel="Web">
+  <CreatedAt>2026-12-01T10:15:00Z</CreatedAt>
+  <Customer id="CUS-1001" tier="Gold">
+    <FullName>Mina Farhadi</FullName>
+    <Email>mina@example.com</Email>
+    <Address type="Shipping">
+      <City>Madrid</City>
+      <Country>Spain</Country>
+    </Address>
+  </Customer>
+  <Items>
+    <Item id="LINE-001" sku="XML-001" quantity="2" unitPrice="19.95">
+      <ProductName>XML Pocket Guide</ProductName>
+    </Item>
+    <Item id="LINE-002" sku="CSHARP-002" quantity="1" unitPrice="20.00">
+      <ProductName>CSharp Samples</ProductName>
+    </Item>
+  </Items>
+  <Payment method="Card">
+    <PaymentStatus>Pending</PaymentStatus>
+    <Amount currency="EUR">59.90</Amount>
+  </Payment>
+  <Notes><![CDATA[Deliver at the reception desk. Keep the package dry.]]></Notes>
+  <GiftMessage />
+  <!-- Customer requested standard delivery. -->
+</Order>

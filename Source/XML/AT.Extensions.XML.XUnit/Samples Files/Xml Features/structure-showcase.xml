@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Profile id="USR-001" active="true" version="2">
+  <Identity>
+    <FirstName>Sam</FirstName>
+    <MiddleName />
+    <LastName>Example</LastName>
+  </Identity>
+  <Contact preferred="email">
+    <Email>sam@example.com</Email>
+    <Phone countryCode="34">600123456</Phone>
+  </Contact>
+  <Description><![CDATA[Text with reserved characters: <profile> & data.]]></Description>
+  <Tags>
+    <Tag priority="1">xml</Tag>
+    <Tag priority="2">testing</Tag>
+  </Tags>
+  <!-- A comment node is deliberately included. -->
+</Profile>

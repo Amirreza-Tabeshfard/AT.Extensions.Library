@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<c:Catalog xmlns:c="urn:at:extensions:catalog" generation="2026-12">
+  <c:Product code="PRD-001" available="true">
+    <c:Name>Mechanical Keyboard</c:Name>
+    <c:Price currency="EUR">49.90</c:Price>
+  </c:Product>
+  <c:Product code="PRD-002" available="false">
+    <c:Name>USB-C Hub</c:Name>
+    <c:Price currency="EUR">29.50</c:Price>
+  </c:Product>
+</c:Catalog>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Order orderId="ORD-2026-003" status="Submitted">
+  <Customer id="CUS-1003">
+    <FullName>Duplicate Test</FullName>
+    <Email>duplicate@example.com</Email>
+  </Customer>
+  <Items>
+    <Item id="LINE-201" sku="DUP-001" quantity="1" unitPrice="10.00"><ProductName>First Entry</ProductName></Item>
+    <Item id="LINE-202" sku="DUP-001" quantity="2" unitPrice="10.00"><ProductName>Second Entry</ProductName></Item>
+  </Items>
+</Order>
