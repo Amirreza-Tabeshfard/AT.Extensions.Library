@@ -8,22 +8,6 @@
 
 The component follows a namespace-based structure so that related operations remain discoverable and can be imported independently. Its organization separates boundary operations from collection handling, creation, comparison, conversion, extraction, deletion, and modification. The intent is to reduce repetitive XML-processing code while keeping call sites readable.
 
-## Quick start
-
-The XML API is split into namespaces that reflect the operation being performed. For example, the following imports the XML-building and XML-compression extension namespaces:
-
-```csharp
-using AT.Extensions.XML.Boundary.BuildXML;
-using AT.Extensions.XML.Boundary.Compress;
-using AT.Extensions.XML.Boundary.Decompress;
-
-var document = "<root><item>value</item></root>".BuildXmlFromString();
-var compressed = document.CompressXmlUsingSnappy();
-var restored = compressed.DecompressXmlUsingSnappy();
-```
-
-Import only the namespaces needed by the current source file. Most operations are exposed as extension methods on XML types or on supported source types, so they can be called using instance-method syntax.
-
 ## Namespace catalogue
 
 The following table lists the public XML operation namespaces, the number of C# source files in each namespace, and the number of public extension-method declarations. Method counts include overloads.
