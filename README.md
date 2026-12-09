@@ -22,7 +22,7 @@ The repository follows a few practical principles:
 
 | Component | Status | Project | Documentation |
 |---|---|---|---|
-| `AT.Extensions.XML` | Implemented | [`Source/XML/AT.Extensions.XML`](Source/XML/AT.Extensions.XML/) | [XML component guide](Source/XML/Assets/AT.Extensions.XML.md) |
+| `AT.Extensions.XML` | Implemented | [`Source/XML/AT.Extensions.XML`](Source/XML/AT.Extensions.XML/) | [XML component guide](Source/Assets/AT.Extensions.XML.md) |
 
 ### AT.Extensions.XML
 
