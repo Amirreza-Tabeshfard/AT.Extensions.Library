@@ -1,0 +1,175 @@
+namespace AT.Extensions.XML.Boundary.Parse;
+
+public static class ParseAttributeAsBoolExtensions
+{
+    public static bool? ParseAttributeAsBool(this XDocument source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XElement source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XNode source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XContainer source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XmlDocument source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XmlElement source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this XmlNode source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this string source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this StringBuilder source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this char[] source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this byte[] source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this Stream source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this MemoryStream source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this TextReader source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this FileInfo source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this Uri source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this HttpResponseMessage source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this HttpContent source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this DirectoryInfo source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this JsonDocument source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    public static bool? ParseAttributeAsBool(this object source, string attributeName)
+    {
+        return ParseAttributeAsBoolPrivate(source, attributeName);
+    }
+
+    private static bool? ParseAttributeAsBoolPrivate(object? __xmlSource, string attributeName)
+    {
+        try
+        {
+            if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
+            var source = __xmlSource as XElement;
+            if (source is null)
+            {
+                var __document = XmlExtensionRuntime.ToDocument(__xmlSource);
+                source = __document.Root;
+                if (source is null) throw new InvalidOperationException("The XML input does not contain a root element.");
+            }
+            ArgumentNullException.ThrowIfNull(source);
+            return bool.TryParse(source.Attribute(attributeName)?.Value, out var parsed) ? parsed : null;
+
+        }
+        catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
+        }
+        catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+        {
+            throw new InvalidOperationException("A required argument for ParseAttributeAsBool was null.", exception);
+        }
+        catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+        {
+            throw new InvalidOperationException("An argument supplied to ParseAttributeAsBool is invalid.", exception);
+        }
+        catch (XmlException exception) when (exception.LineNumber >= 0)
+        {
+            throw new InvalidOperationException("The XML structure or syntax is invalid for ParseAttributeAsBool.", exception);
+        }
+        catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The input format is not valid for ParseAttributeAsBool.", exception);
+        }
+        catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
+        }
+        catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
+        {
+            throw new InvalidOperationException("A required XML source file could not be found.", exception);
+        }
+        catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("An input or output operation failed during ParseAttributeAsBool.", exception);
+        }
+        catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
+        {
+            throw new InvalidOperationException("A stream or reader was disposed before ParseAttributeAsBool completed.", exception);
+        }
+        catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The supplied input type is not supported by ParseAttributeAsBool.", exception);
+        }
+        catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The XML operation ParseAttributeAsBool could not be completed in the current state.", exception);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
+        {
+            throw new InvalidOperationException("ParseAttributeAsBool could not complete the requested XML operation.", exception);
+        }
+    }
+}

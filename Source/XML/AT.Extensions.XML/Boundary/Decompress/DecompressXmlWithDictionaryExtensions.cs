@@ -1,0 +1,131 @@
+namespace AT.Extensions.XML.Boundary.Decompress;
+
+public static class DecompressXmlWithDictionaryExtensions
+{
+    public static XDocument DecompressXmlWithDictionary(this byte[] source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this MemoryStream source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this Stream source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this FileInfo source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this string source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this StringBuilder source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this XDocument source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this XElement source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this XmlDocument source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this XmlNode source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    public static XDocument DecompressXmlWithDictionary(this object source, Func<byte[], byte[]> decompressor)
+    {
+        return DecompressXmlWithDictionaryPrivate(source, decompressor);
+    }
+
+    private static XDocument DecompressXmlWithDictionaryPrivate(object? __xmlSource, Func<byte[], byte[]> decompressor)
+    {
+        try
+        {
+            if (__xmlSource is null) throw new ArgumentNullException(nameof(__xmlSource), "The XML source cannot be null.");
+            var source = __xmlSource as byte[];
+            if (source is null)
+            {
+                if (__xmlSource is Stream __stream)
+                {
+                    using var __memory = new MemoryStream();
+                    __stream.CopyTo(__memory);
+                    source = __memory.ToArray();
+                }
+                else if (__xmlSource is FileInfo __file) source = File.ReadAllBytes(__file.FullName);
+                else source = Encoding.UTF8.GetBytes(XmlExtensionRuntime.ToXmlString(__xmlSource));
+            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(decompressor);
+            return XmlExtensionRuntime.ToDocument(decompressor(source));
+
+        }
+        catch (ArgumentNullException exception) when (exception.ParamName is not null && exception.ParamName.Equals(nameof(__xmlSource), StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("The XML source is required and cannot be null.", exception);
+        }
+        catch (ArgumentNullException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+        {
+            throw new InvalidOperationException("A required argument for DecompressXmlWithDictionary was null.", exception);
+        }
+        catch (ArgumentException exception) when (!String.IsNullOrWhiteSpace(exception.ParamName))
+        {
+            throw new InvalidOperationException("An argument supplied to DecompressXmlWithDictionary is invalid.", exception);
+        }
+        catch (XmlException exception) when (exception.LineNumber >= 0)
+        {
+            throw new InvalidOperationException("The XML structure or syntax is invalid for DecompressXmlWithDictionary.", exception);
+        }
+        catch (FormatException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The input format is not valid for DecompressXmlWithDictionary.", exception);
+        }
+        catch (UnauthorizedAccessException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("Access to a required XML resource was denied.", exception);
+        }
+        catch (FileNotFoundException exception) when (!String.IsNullOrWhiteSpace(exception.FileName))
+        {
+            throw new InvalidOperationException("A required XML source file could not be found.", exception);
+        }
+        catch (IOException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("An input or output operation failed during DecompressXmlWithDictionary.", exception);
+        }
+        catch (ObjectDisposedException exception) when (!String.IsNullOrWhiteSpace(exception.ObjectName))
+        {
+            throw new InvalidOperationException("A stream or reader was disposed before DecompressXmlWithDictionary completed.", exception);
+        }
+        catch (NotSupportedException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The supplied input type is not supported by DecompressXmlWithDictionary.", exception);
+        }
+        catch (InvalidOperationException exception) when (!String.IsNullOrWhiteSpace(exception.Message))
+        {
+            throw new InvalidOperationException("The XML operation DecompressXmlWithDictionary could not be completed in the current state.", exception);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException && exception is not StackOverflowException)
+        {
+            throw new InvalidOperationException("DecompressXmlWithDictionary could not complete the requested XML operation.", exception);
+        }
+    }
+}

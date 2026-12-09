@@ -5,7 +5,7 @@ VisualStudioVersion = 18.2.11430.68
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "XML", "XML", "{2C290211-8411-45BC-933C-1351FB67052E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AT.Extensions.Core.XML", "XML\AT.Extensions.Core.XML\AT.Extensions.Core.XML.csproj", "{E95736D9-E4CA-42F6-86E2-47226E19B487}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AT.Extensions.XML", "XML\AT.Extensions.XML\AT.Extensions.XML.csproj", "{FE90A836-99D2-6152-A0F6-58213E8D5BB7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -13,16 +13,16 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E95736D9-E4CA-42F6-86E2-47226E19B487}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E95736D9-E4CA-42F6-86E2-47226E19B487}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E95736D9-E4CA-42F6-86E2-47226E19B487}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E95736D9-E4CA-42F6-86E2-47226E19B487}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE90A836-99D2-6152-A0F6-58213E8D5BB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE90A836-99D2-6152-A0F6-58213E8D5BB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE90A836-99D2-6152-A0F6-58213E8D5BB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE90A836-99D2-6152-A0F6-58213E8D5BB7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{E95736D9-E4CA-42F6-86E2-47226E19B487} = {2C290211-8411-45BC-933C-1351FB67052E}
+		{FE90A836-99D2-6152-A0F6-58213E8D5BB7} = {2C290211-8411-45BC-933C-1351FB67052E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {74D6E8A5-C511-44B3-9556-43EEA666FD02}
